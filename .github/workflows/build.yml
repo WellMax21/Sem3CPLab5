@@ -52,12 +52,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ needs.create-release.outputs.upload_url }}
-          name: physics-${{ runner.os }}
-          path: |
+          asset_name: physics-${{ runner.os }}
+          asset_path: |
             build/physics
             build/Release/physics.exe
             data/
-          if-no-files-found: warn
+          asset_content_type: application/vnd.microsoft.portable-executable
           
       - name: Upload binary
         uses: actions/upload-artifact@v4
