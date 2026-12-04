@@ -23,7 +23,7 @@ jobs:
           release_name: Release ${{ github.run_number }}
           draft: false
           prerelease: false
-          
+
   build:
     strategy:
       fail-fast: false
@@ -46,6 +46,19 @@ jobs:
       - name: Build
         run: cmake --build build --config Release
 
+      - name: Upload Release Asset
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ needs.create-release.outputs.upload_url }}
+          name: physics-${{ runner.os }}
+          path: |
+            build/physics
+            build/Release/physics.exe
+            data/
+          if-no-files-found: warn
+          
       - name: Upload binary
         uses: actions/upload-artifact@v4
         with:
